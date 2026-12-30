@@ -4,6 +4,7 @@ const LABELS = {
   at_depot: 'At depot',
   out_for_delivery: 'Out for delivery',
   awaiting_redelivery: 'Awaiting redelivery',
+  stalled: 'Stalled',
   delivered: 'Delivered',
   returned: 'Returned to sender',
 };

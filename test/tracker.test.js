@@ -25,3 +25,11 @@ test('unknown parcel gives null', () => {
 test('rejects a scan with an unknown type', () => {
   assert.throws(() => track([{ parcel: 'PT-1', type: 'lost', at: '2026-12-02' }]), /unknown type/);
 });
+
+test('now is passed through to the status', () => {
+  const early = findParcel(scans, 'PT-2', { now: new Date('2026-12-04T10:00:00Z') });
+  assert.equal(early.status, 'at_depot');
+  const late = findParcel(scans, 'PT-2', { now: new Date('2026-12-08T10:00:00Z') });
+  assert.equal(late.status, 'stalled');
+  assert.equal(late.depot, 'Eastfield');
+});
