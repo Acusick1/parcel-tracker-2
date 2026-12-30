@@ -1,0 +1,10 @@
+{
+  "name": "parcel-tracker",
+  "version": "0.4.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "track": "node src/cli.js"
+  }
+}
